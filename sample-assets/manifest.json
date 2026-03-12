@@ -1,0 +1,18 @@
+{
+  "stableId": "dashboard",
+  "releases": {
+    "v1": {
+      "page": "/releases/v1/",
+      "asset": "/assets-experimental/dashboard-6332d82e.js",
+      "assetSizeBytes": 1112366,
+      "dictionaryHash": ":YzLYLp0m2/PpUfixxNqA3JHoxw7ehRcCx79J9FdT6es=:"
+    },
+    "v2": {
+      "page": "/releases/v2/",
+      "asset": "/assets-experimental/dashboard-3de76ae3.js",
+      "assetSizeBytes": 1113026,
+      "expectedDictionaryId": "/assets-experimental/dashboard-6332d82e.js",
+      "expectedDictionaryHash": ":YzLYLp0m2/PpUfixxNqA3JHoxw7ehRcCx79J9FdT6es=:"
+    }
+  }
+}

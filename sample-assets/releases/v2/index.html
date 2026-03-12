@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Release 2</title>
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/releases/v1/">Open the other release</a>
+      </nav>
+      <h1>Release 2</h1>
+      <p>Open this page after Release 1.</p>
+      <p>If the browser sends shared-dictionary headers for this asset, the Worker should compress it, then cache the result for the next matching request.</p>
+      <h2>Request details</h2>
+      <dl class="facts">
+        <div class="fact"><dt>Loaded asset</dt><dd><code>/assets-experimental/dashboard-3de76ae3.js</code></dd></div>
+        <div class="fact"><dt>Dictionary ID</dt><dd><code>/assets-experimental/dashboard-6332d82e.js</code></dd></div>
+        <div class="fact"><dt>Dictionary hash</dt><dd><code>:YzLYLp0m2/PpUfixxNqA3JHoxw7ehRcCx79J9FdT6es=:</code></dd></div>
+      </dl>
+      <h2>Compression impact</h2>
+      <dl class="facts">
+        <div class="fact"><dt>Full asset size</dt><dd id="full-asset-size">1,113,026 bytes</dd></div>
+        <div class="fact"><dt>Delta response size</dt><dd id="delta-response-size">Loading...</dd></div>
+        <div class="fact"><dt>Bytes saved</dt><dd id="bytes-saved">Loading...</dd></div>
+        <div class="fact"><dt>Reduction</dt><dd id="reduction-percent">Loading...</dd></div>
+        <div class="fact"><dt>Encoding</dt><dd id="delta-encoding">Loading...</dd></div>
+        <div class="fact"><dt>Cache result</dt><dd id="delta-cache-result">Loading...</dd></div>
+      </dl>
+      <div id="app"></div>
+    </main>
+    <script>
+      (async () => {
+        const fullBytes = 1113026;
+        const url = new URL("/assets-experimental/dashboard-3de76ae3.js", window.location.origin);
+        url.searchParams.set("demo_page_request", "1");
+
+        try {
+          const response = await fetch(url.toString(), {
+            headers: {
+              "Available-Dictionary": ":YzLYLp0m2/PpUfixxNqA3JHoxw7ehRcCx79J9FdT6es=:",
+              "Dictionary-ID": "\"/assets-experimental/dashboard-6332d82e.js\"",
+            },
+          });
+
+          const deltaHeader = response.headers.get("x-delta-response-size") || response.headers.get("content-length");
+          const deltaBytes = deltaHeader ? Number(deltaHeader) : null;
+          const bytesSaved = deltaBytes === null ? null : fullBytes - deltaBytes;
+          const reductionPercent = deltaBytes === null || fullBytes === 0
+            ? null
+            : ((bytesSaved / fullBytes) * 100).toFixed(2);
+
+          document.getElementById("delta-response-size").textContent = deltaBytes === null
+            ? "Unavailable"
+            : deltaBytes.toLocaleString() + " bytes";
+          document.getElementById("bytes-saved").textContent = bytesSaved === null
+            ? "Unavailable"
+            : bytesSaved.toLocaleString() + " bytes";
+          document.getElementById("reduction-percent").textContent = reductionPercent === null
+            ? "Unavailable"
+            : reductionPercent + "% smaller";
+          document.getElementById("delta-encoding").textContent = response.headers.get("content-encoding") || "none";
+          document.getElementById("delta-cache-result").textContent = response.headers.get("x-delta-cache") || "none";
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          document.getElementById("delta-response-size").textContent = "Error";
+          document.getElementById("bytes-saved").textContent = "Error";
+          document.getElementById("reduction-percent").textContent = message;
+          document.getElementById("delta-encoding").textContent = "Error";
+          document.getElementById("delta-cache-result").textContent = "Error";
+        }
+      })();
+    </script>
+    <script src="/assets-experimental/dashboard-3de76ae3.js"></script>
+  </body>
+</html>

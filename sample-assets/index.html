@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shared dictionary R2 Worker</title>
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="/releases/v1/">Open Release 1</a>
+        <a href="/releases/v2/">Open Release 2</a>
+      </nav>
+      <h1>Shared dictionary compression</h1>
+      <p>This demo keeps two similar JavaScript bundles in R2. Release 2 shows the byte savings from dictionary compression.</p>
+      <h2>What to do</h2>
+      <ol>
+        <li>Open <a href="/releases/v1/">Release 1</a>. It loads <code>/assets-experimental/dashboard-6332d82e.js</code> and advertises that asset with <code>Use-As-Dictionary</code>.</li>
+        <li>Open <a href="/releases/v2/">Release 2</a>. A supporting browser can request <code>/assets-experimental/dashboard-3de76ae3.js</code> with <code>Available-Dictionary</code> and <code>Dictionary-ID</code>.</li>
+        <li>Repeat the same Release 2 request. The Worker should return <code>x-delta-cache: hit</code>.</li>
+      </ol>
+      <h2>Key values</h2>
+      <dl class="facts">
+        <div class="fact"><dt>Seed asset</dt><dd><code>/assets-experimental/dashboard-6332d82e.js</code></dd></div>
+        <div class="fact"><dt>Delta asset</dt><dd><code>/assets-experimental/dashboard-3de76ae3.js</code></dd></div>
+        <div class="fact"><dt>Dictionary ID</dt><dd><code>/assets-experimental/dashboard-6332d82e.js</code></dd></div>
+        <div class="fact"><dt>Dictionary hash</dt><dd><code>:YzLYLp0m2/PpUfixxNqA3JHoxw7ehRcCx79J9FdT6es=:</code></dd></div>
+      </dl>
+    </main>
+  </body>
+</html>

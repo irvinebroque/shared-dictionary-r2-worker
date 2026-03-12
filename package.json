@@ -1,0 +1,25 @@
+{
+  "name": "shared-dictionary-r2-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:fixtures": "tsx scripts/build-fixtures.ts",
+    "seed": "tsx scripts/upload-fixtures.ts",
+    "seed:local": "tsx scripts/upload-fixtures.ts compression-demo --local",
+    "dev": "wrangler dev --local",
+    "dev:remote": "wrangler dev --remote",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@bokuweb/zstd-wasm": "^0.0.27"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^4.0.18",
+    "wrangler": "^4.14.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "shared-dictionary-r2-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-11",
+
+  "r2_buckets": [
+    {
+      "binding": "ASSETS_BUCKET",
+      "bucket_name": "compression-demo"
+    }
+  ],
+
+  "vars": {
+    "DICTIONARY_ELIGIBLE_PREFIX": "/assets-experimental/",
+    "DICTIONARY_ELIGIBLE_EXTENSIONS": ".js",
+    "COMPRESSION_LEVEL": "9",
+    "MAX_COMPRESSION_BYTES": "5242880"
+  }
+}

@@ -1,0 +1,58 @@
+
+body {
+  margin: 24px;
+  font-family: serif;
+  line-height: 1.5;
+  background: white;
+  color: black;
+}
+
+main {
+  max-width: 720px;
+}
+
+nav {
+  margin-bottom: 16px;
+}
+
+section {
+  margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 16px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: monospace;
+}
+
+.facts {
+  display: block;
+}
+
+.fact {
+  margin-bottom: 8px;
+}
